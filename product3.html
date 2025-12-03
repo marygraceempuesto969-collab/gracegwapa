@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fountain Pen - Product Details</title>
+  <link rel="stylesheet" href="product1.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="window.location.href='homepage.html'">HOME</button>
+    <button onclick="window.location.href='contact_us.html'">CONTACT US</button>
+    <button onclick="window.location.href='about.html'">ABOUT US</button>
+    <button onclick="logout()">LOGOUT</button>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="home.html">Home</a> / <a href="home.html">Products</a> / <span>Fountain Pen</span>
+    </div>
+
+    <!-- Product Container -->
+    <div class="product-container">
+      
+      <!-- Image Section -->
+      <div class="product-image-section">
+        <img src="ballpoint pen.png" alt="Fountain Pen" class="main-image" id="mainImage">
+        <div class="thumbnail-gallery">
+          <img src="ballpoint pen.png" alt="View 1" class="thumbnail active" onclick="changeImage(this)">
+          <img src="ballpoint pen.png" alt="View 2" class="thumbnail" onclick="changeImage(this)">
+          <img src="ballpoint pen.png" alt="View 3" class="thumbnail" onclick="changeImage(this)">
+        </div>
+      </div>
+
+      <!-- Product Info Section -->
+      <div class="product-info">
+        <h1 class="product-title">Fountain Pen</h1>
+        
+        <div class="product-rating">
+          ⭐⭐⭐⭐⭐
+          <span class="rating-count">(4.8 / 5 from 124 reviews)</span>
+        </div>
+
+        <div class="stock-status">✓ In Stock</div>
+
+        <div class="product-price">₱99</div>
+
+        <div class="product-description">
+          Experience the timeless elegance of traditional writing with our premium Fountain Pen. 
+          Crafted with precision and attention to detail, this pen features a beautiful burgundy 
+          and gold design that exudes sophistication. The smooth ink flow and comfortable grip 
+          make it perfect for both everyday writing and special occasions.
+        </div>
+
+        <div class="product-features">
+          <h3>Key Features:</h3>
+          <ul>
+            <li>Premium quality construction with durable materials</li>
+            <li>Elegant burgundy and gold finish</li>
+            <li>Smooth writing experience with consistent ink flow</li>
+            <li>Refillable ink cartridge for long-lasting use</li>
+            <li>Comes with protective case included</li>
+            <li>Perfect for professionals, students, and writing enthusiasts</li>
+          </ul>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="quantity-selector">
+          <label>Quantity:</label>
+          <div class="quantity-controls">
+            <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+            <span class="quantity-display" id="quantityDisplay">1</span>
+            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn btn-add-cart" onclick="addToCart()">Add to Cart</button>
+          <button class="btn btn-buy-now" onclick="buyNow()">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    End-users must observe and follow the Approved Computer Policy.
+  </footer>
+
+  <!-- Success Message -->
+  <div class="success-message" id="successMessage">
+    ✓ Added to cart successfully!
+  </div>
+
+  <script>
+    let quantity = 1;
+    const productName = "Fountain Pen";
+    const productPrice = 99;
+
+    function increaseQuantity() {
+      quantity++;
+      document.getElementById("quantityDisplay").innerText = quantity;
+    }
+
+    function decreaseQuantity() {
+      if (quantity > 1) {
+        quantity--;
+        document.getElementById("quantityDisplay").innerText = quantity;
+      }
+    }
+
+    function changeImage(thumbnail) {
+      const mainImage = document.getElementById("mainImage");
+      mainImage.src = thumbnail.src;
+      
+      // Update active thumbnail
+      document.querySelectorAll(".thumbnail").forEach(thumb => {
+        thumb.classList.remove("active");
+      });
+      thumbnail.classList.add("active");
+    }
+
+    function addToCart() {
+      showSuccessMessage();
+      console.log(`Added ${quantity} x ${productName} to cart`);
+      // Here you would typically add to cart logic
+    }
+
+    function buyNow() {
+      console.log(`Buying ${quantity} x ${productName}`);
+      alert(`Proceeding to checkout with ${quantity} ${productName}(s)\nTotal: ₱${productPrice * quantity}`);
+      // Here you would typically redirect to checkout
+    }
+
+    function showSuccessMessage() {
+      const message = document.getElementById("successMessage");
+      message.style.display = "block";
+      setTimeout(() => {
+        message.style.display = "none";
+      }, 3000);
+    }
+
+    function logout() {
+      alert("Logging out...");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
